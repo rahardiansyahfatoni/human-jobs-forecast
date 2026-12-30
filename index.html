@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI job replacement calculator</title>
+<meta name="claude:search" content="A calculator that estimates when AI could replace you at work, based on your job, seniority, workplace and daily tasks. You answer five short steps and get a printed result, plus test scores for the AI models that do each type of work. Aluminium grey page with an orange pointer on a year scale.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate when AI could replace you, based on your job, seniority, workplace and what you do all day.">
+<meta property="og:title" content="When will AI replace you?">
+<meta property="og:description" content="An estimate based on your job, seniority, workplace and what you do all day. Takes 2 minutes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahardiansyahfatoni.github.io/human-jobs-forecast/">
+<meta property="og:image" content="https://rahardiansyahfatoni.github.io/human-jobs-forecast/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Cpath d='M9 6h14l-5 9v12h-4V15z' fill='%23ff4f00'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Caveat;src:url(fonts/caveat.woff2);font-weight:600}
+@font-face{font-family:Tinos;src:url(fonts/tinos.woff2)}@font-face{font-family:Tinos;src:url(fonts/tinos-bold.woff2);font-weight:700}@font-face{font-family:Tinos;src:url(fonts/tinos-italic.woff2);font-style:italic}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1f2124);--ink:light-dark(#111214,#f1f2f4);--soft:light-dark(#54585f,#a9adb5);--line:light-dark(#b9bcc2,#44474d);--hot:#ff4f00;--link:light-dark(#a83400,#ff8a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main,footer{max-width:1080px;margin:auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.05;letter-spacing:-.03em;font-weight:500;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(25px,4vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:500;margin:0 0 8px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:500;margin:0}
+p{margin:0 0 14px;max-width:64ch}.soft{color:var(--soft)}small,.small{font-size:14px}
+a{color:var(--link)}[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;padding:10px 20px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+button.go{background:var(--hot);border-color:var(--hot);color:#111214;font-weight:700}button:disabled{opacity:.45;cursor:default}
+input,select{width:100%;min-height:52px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="quiz">
+<style>
+.scale{position:relative;height:118px;margin:26px 0 30px;border-bottom:2px solid var(--ink)}
+.scale i{position:absolute;bottom:0;width:1px;height:12px;background:var(--soft)}.scale i.big{height:26px;width:2px;background:var(--ink)}
+.scale b{position:absolute;bottom:30px;transform:translateX(-50%);font-weight:400;font-size:14px;color:var(--soft)}
+#band{position:absolute;bottom:0;height:60px;background:var(--hot);opacity:.24;transition:left .7s,width .7s}
+#pin{position:absolute;bottom:0;width:4px;height:92px;margin-left:-2px;background:var(--hot);transition:left .7s}
+#pin::before{content:"";position:absolute;top:-6px;left:-8px;border:10px solid transparent;border-top:14px solid var(--hot)}
+#read{font-size:14px;color:var(--soft);margin:-18px 0 26px}
+fieldset{border:0;padding:0;margin:0 0 28px}legend{font-size:19px;font-weight:500;padding:0;margin-bottom:12px;line-height:1.35}
+label.f{display:block;font-weight:500;margin-bottom:18px}label.f>*{margin-top:6px;font-weight:400}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opts label,.freq label{display:flex;align-items:center;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;line-height:1.3}
+.opts input,.freq input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}
+label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}.opts label:has(input:focus-visible),.freq label:has(input:focus-visible){outline:3px solid var(--hot);outline-offset:2px}[tabindex="-1"]:focus{outline:none}
+.freq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.freq label{justify-content:center;text-align:center;min-height:44px;padding:6px;font-size:15px}
+.task{border-top:1px solid var(--line);padding:16px 0;margin:0}.task legend{font-size:16px;font-weight:400;float:left;width:100%}.task .freq{clear:both}
+#list{list-style:none;margin:6px 0 0;padding:0;background:var(--panel);border-radius:8px;overflow:hidden}
+#list button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);line-height:1.3}#list small{display:block;color:var(--soft)}
+#list [aria-selected=true]{background:var(--ink);color:var(--bg)}#list [aria-selected=true] small{color:inherit}
+.nav{display:flex;gap:10px;margin-top:10px}.nav .go{flex:1;max-width:320px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 20px}
+</style>
+<h1 id="top">When will AI replace you?</h1>
+<p id="intro">Answer five short steps about your job. You'll get an estimate, and see which AI models could do which parts of your work.</p>
+<div class="scale" id="scale" aria-hidden="true"><div id="band"></div><div id="pin"></div></div>
+<p id="read" role="status"></p>
+<form id="form" autocomplete="off"></form>
+</main>
+
+<main id="result" hidden>
+<style>
+#desk{max-width:640px;margin:0 auto}
+.slot{height:26px;border-radius:13px;background:#0b0c0d;border:3px solid #35383d;position:relative;z-index:2;box-shadow:0 4px 10px #0006}
+.feed{overflow:hidden;margin:-12px 10px 0;padding:0 12px 30px}
+#letter{display:block;width:100%;height:auto;box-shadow:0 12px 26px #0005}
+#letter.print{animation:feed 4.2s steps(38) both}@keyframes feed{from{transform:translateY(-101%)}to{transform:none}}
+#toReal{position:sticky;bottom:12px;z-index:3;display:block;width:100%;max-width:640px;margin:4px auto 0;padding:18px 64px 18px 22px;border-radius:14px;text-align:left;font-weight:400;line-height:1.35;box-shadow:0 8px 28px #0007}
+#toReal strong{display:block;font-size:clamp(24px,6.4vw,32px);line-height:1.1;letter-spacing:-.02em;margin-bottom:5px}#toReal::after{content:"";position:absolute;right:28px;top:50%;width:15px;height:15px;border:solid #111214;border-width:4px 4px 0 0;transform:translateY(-50%) rotate(45deg)}
+.reveal{max-width:640px;margin:22px auto 0}.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.acts button{flex:1 1 200px}
+#save{position:fixed;inset:0;z-index:9;background:#0b0c0df2;color:#fff;overflow:auto;padding:16px;text-align:center}#save img{max-width:min(100%,560px);height:auto;display:block;margin:12px auto}#save p{margin:0 auto}#save a{color:#ff8a55}
+</style>
+<div id="desk"><p id="wait" role="status">Printing your result…</p><div class="slot"></div><div class="feed"><canvas id="letter" role="img" aria-describedby="letterText"></canvas></div><div class="sr" id="letterText"></div></div>
+<button class="go" id="toReal" hidden><strong>See your real results</strong><span id="tease"></span></button>
+<div class="reveal" id="after">
+<div class="acts"><button id="toSave">Save the letter</button><button id="copy">Copy my result</button><button id="again">Start again</button></div>
+<p class="small soft" id="copied" role="status"></p>
+<p class="small soft">The letter is satire, and we made up the date. The job tasks come from a US government database, and the AI scores come from published tests.</p>
+</div>
+</main>
+
+<main id="real" hidden>
+<style>
+#real section{margin:0 0 56px}
+.mix{display:flex;height:64px;border-radius:8px;overflow:hidden;margin:18px 0 10px}.mix div{display:grid;place-items:center;font-weight:700;font-size:20px}
+.m1{background:var(--hot);color:#111214}.m2{background:light-dark(#ffb591,#8f3a12);color:light-dark(#111214,#fff)}.m0{background:light-dark(#c6c9ce,#3a3d43)}
+.key{display:grid;gap:6px;margin:0 0 14px;padding:0;list-style:none}.key span{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+.test{border-top:2px solid var(--ink);padding:18px 0 30px;display:grid;gap:8px 40px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}@media(max-width:760px){.test{grid-template-columns:minmax(0,1fr)}}
+.test ul{margin:8px 0;padding-left:20px}.test p{margin-bottom:8px}
+.row{margin-bottom:12px}.row div{display:flex;justify-content:space-between;gap:12px;line-height:1.35}.row strong{font-weight:500}.row u{display:block;text-decoration:none;height:10px;border-radius:5px;background:light-dark(#cfd2d7,#34373c);margin-top:5px}.row u i{display:block;height:100%;border-radius:5px;background:var(--ink)}.row.tie u i{background:var(--hot)}
+.score{font-variant-numeric:tabular-nums;white-space:nowrap}
+#made{border-collapse:collapse;width:100%;max-width:620px}#made td{border-bottom:1px solid var(--line);padding:9px 0}#made td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<p><button id="back">Back to the letter</button></p>
+<section><h1>Your real results</h1><p id="expoText"></p><div class="mix" id="mix"></div><ul class="key" id="key"></ul>
+<p class="soft">Faster is not the same as replaced. These ratings are about speed, they were made in 2023, and AI has improved since. They say nothing about whether an employer would use it.</p><p id="ceo"></p></section>
+<section><h2>What to actually plan around</h2><p>Ignore the date in the letter, we made it up. These are the tasks you said you do, in the order AI could change them, based on the 2023 speed ratings.</p><div id="plan"></div></section>
+<section><h2>Which AI should you actually use?</h2><p>These are the top five models on the closest test we could find for each part of your work. A test score is the share of that test a model passed. It is not a share of your job.</p><p class="small soft">Orange bars are close enough to first place to call a tie: within 1 point, or 20 rating points. For those, price matters more than rank.</p><div id="tests"></div><div id="none"></div></section>
+<section><h2>Other work close to your job</h2><p id="nearText"></p><label class="f">Type of work<select id="pick"></select></label><div id="one"></div></section>
+<section><h2>How we made up your date</h2><p>Most of these start from real data. The ones that don't are marked "Invented by us". We still invented how many years each one adds, so please don't plan around the total.</p><table id="made"><tbody></tbody></table></section>
+<section><h2>Sources and limits</h2>
+<p>Jobs and tasks come from the <a href="https://www.onetcenter.org/database.html">O*NET database</a> by the US Department of Labor, used under CC BY 4.0. We shortened and matched them for this site. Job titles are from O*NET 31.0, with some modern titles added by us. Tasks can differ in your country.</p>
+<p>The speed ratings come from <a href="https://github.com/openai/GPTs-are-GPTs">GPTs are GPTs</a> by OpenAI and university researchers. We use the ratings made by GPT-4.</p>
+<p>Country scores come from the <a href="https://www.imf.org/external/datamapper/datasets/AIPI">AI Preparedness Index</a> by the International Monetary Fund, for 2023. It measures how ready a country is to adopt AI, not how many jobs it will lose.</p>
+<p>Industry and size figures come from the US Census Bureau's Business Trends and Outlook Survey, averaged by <a href="https://businesspulsedata.com/reports/ai-adoption-rate-by-industry/">Business Pulse</a> and <a href="https://northernstarai.com/insights/ai-adoption-by-industry">Northern Star</a>. Farming comes from <a href="https://autoesta.com/research/us-business-ai-use-by-industry/">one earlier survey</a>, and it and mining are less certain. They cover US firms, so your country may differ. Using AI is not the same as replacing people with it.</p>
+<p>Company type comes from a 2025 <a href="https://press.aboutamazon.com/aws/2025/8/new-aws-research-shows-strong-ai-adoption-momentum-in-indonesia-with-startups-outpacing-large-enterprises-in-innovation">survey of Indonesian businesses</a> paid for by Amazon Web Services, which sells AI. We use it for every country.</p>
+<p>Seniority comes from two studies: <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Stanford's payroll study</a> of US workers by age, and a <a href="https://four-leaf.ai/blog/is-ai-taking-entry-level-jobs">study of multinationals in 41 countries</a>, which we read in a summary. They show a link with AI, and researchers still disagree about how much AI caused it. We treat ages 22 to 25 as junior, and managers and directors as senior.</p>
+<p>We matched each task to a test with simple rules, so some matches are rough. Where nothing fits, we say so.</p>
+<p>AI scores are from <span id="lineup"></span> and will go out of date. Each one links to the page we took it from. Some of those pages report another tester's results.</p>
+<p>Claude, made by Anthropic, helped build this site. Anthropic's models appear in these rankings, so check the links and judge for yourself.</p></section>
+<p><button id="again2">Start again</button></p>
+</main>
+<div id="save" hidden role="dialog" aria-modal="true" aria-label="Save the letter"><button id="closeSave">Close</button><p id="saveHow"></p><img id="saveImg" alt="Your letter"></div>
+<footer class="small soft">Your answers stay in your browser. Nothing is sent or stored on a server.</footer>
+<script src="models.js"></script>
+<script src="words.js"></script>
+<script src="letter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
