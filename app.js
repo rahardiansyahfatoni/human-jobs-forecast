@@ -112,14 +112,30 @@ $("form").addEventListener("submit", e => {
 });
 
 // ---- letter
-// Say it was a joke once the reader reaches the end of the letter, or after 12 seconds, so nobody leaves believing it.
-let told = 0;
-const joke = () => { clearTimeout(told); $("joke").hidden = false; };
-const tell = () => { clearTimeout(told); $("joke").hidden = true; told = setTimeout(joke, 12000); };
-addEventListener("scroll", () => { if (S.view === "result" && !$("toReal").hidden && $("letter").getBoundingClientRect().bottom < innerHeight + 60) joke(); }, { passive: true });
+// The reveal covers the screen, because testers missed a button. It opens once the end of the letter has been
+// on screen and there was time to read it, or after 25 seconds whatever happens.
+let watch = 0, shown = "";
+const reveal = on => { $("gotcha").hidden = !on; document.body.style.overflow = on ? "hidden" : ""; if (on) { shown = res.ref; $("joke").hidden = false; $("gotchaGo").focus({ preventScroll: true }); } };
+function tell() {
+  clearInterval(watch); const t0 = Date.now(); $("joke").hidden = shown !== res.ref; if (shown === res.ref) return;
+  let end = 0;
+  watch = setInterval(() => {
+    if (S.view !== "result") return clearInterval(watch);
+    if (!$("save").hidden) return;
+    end = $("letter").getBoundingClientRect().bottom < innerHeight + 40 ? end + 1 : 0; const s = (Date.now() - t0) / 1000;
+    if (s > 25 || s > 9 && end > 4) { clearInterval(watch); reveal(true); }
+  }, 500);
+}
+$("gotchaGo").onclick = () => { reveal(false); S.view = "real"; draw(true); };
+$("gotchaBack").onclick = () => { reveal(false); $("toReal").focus({ preventScroll: true }); };
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("gotcha").hidden) $("gotchaBack").click(); });
 async function show() {
   res = result(); if (printed === res.ref) return; printed = res.ref; const c = $("letter"), quick = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  $("after").hidden = $("toReal").hidden = true; { const j = job(), n = j[3] + j[4], k = new Set(tasks().filter((t, i) => t[2] !== "none" && S.freq[i] > 0).map(t => t[2])).size; $("tease").textContent = `AI could speed up ${n} of the ${j[2]} tasks in your job.` + (k ? ` See the best AI for ${k === 1 ? "one part" : k + " parts"} of it.` : " See which ones."); } $("wait").hidden = false; c.style.visibility = "hidden"; c.classList.remove("print"); $("copied").textContent = "";
+  $("after").hidden = $("toReal").hidden = true; { const j = job(), n = j[3] + j[4]; const share = n / j[2], many = n === j[2] ? `All ${n}` : `${n} of the ${j[2]}`;
+    $("cooked").textContent = share >= .8 ? "But you are kind of cooked." : share >= .4 ? "But you're not exactly safe." : share > 0 ? "And you're mostly fine. For now." : "And you might actually be fine.";
+    $("tease").textContent = n ? `${many} tasks in your job could take half the time with AI.` : `None of the ${j[2]} tasks in your job get much faster with AI.`;
+    $("gotchaTease").textContent = $("tease").textContent + (share >= .4 ? " Someone at work will do the maths eventually." : share > 0 ? " The rest still need you." : " Please enjoy this.");
+    $("gotchaGo").textContent = share >= .4 ? "How cooked am I?" : "Show me why"; } $("wait").hidden = false; c.style.visibility = "hidden"; c.classList.remove("print"); $("copied").textContent = "";
   $("letterText").textContent = await drawLetter(c, res); c.style.visibility = ""; void c.offsetWidth; c.classList.add("print");
   setTimeout(() => { $("wait").hidden = true; $("after").hidden = $("toReal").hidden = false; tell(); }, quick ? 50 : 4300);
 }

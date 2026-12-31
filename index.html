@@ -81,11 +81,11 @@ label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(
 #save{position:fixed;inset:0;z-index:9;background:#0b0c0df2;color:#fff;overflow:auto;padding:16px;text-align:center}#save img{max-width:min(100%,560px);height:auto;display:block;margin:12px auto}#save p{margin:0 auto}#save a{color:#ff8a55}
 </style>
 <div id="desk"><p id="wait" role="status">Printing your result…</p><div class="slot"></div><div class="feed"><canvas id="letter" role="img" aria-describedby="letterText"></canvas></div><div class="sr" id="letterText"></div></div>
-<button class="go" id="toReal" hidden><b id="joke" hidden>Gotcha! The letter is a joke. But this part isn't:</b><strong>See your real results</strong><span id="tease"></span></button>
+<button class="go" id="toReal" hidden><b id="joke" hidden>Gotcha! The letter is a joke. This part isn't:</b><strong>See your real results</strong><span id="tease"></span></button>
 <div class="reveal" id="after">
 <div class="acts"><button id="toSave">Save the letter</button><button id="copy">Copy my result</button><button id="again">Start again</button></div>
 <p class="small soft" id="copied" role="status"></p>
-<p>The letter is satire, and we made up the date. Nobody is replacing you on that day. The job tasks come from a US government database, and the AI scores come from published tests.</p>
+<p>The letter is satire, and the date is (mostly) made up. Nobody is replacing you on that day. The job tasks come from a US government database, and the AI scores come from published tests.</p>
 </div>
 </main>
 
@@ -104,8 +104,8 @@ label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(
 <p><button id="back">Back to the letter</button></p>
 <section><h1>Your real results</h1><p id="expoText"></p><div class="mix" id="mix"></div><ul class="key" id="key"></ul>
 <p class="soft">Faster is not the same as replaced. These ratings are about speed, they were made in 2023, and AI has improved since. They say nothing about whether an employer would use it.</p><p id="ceo"></p></section>
-<section><h2>What to actually plan around</h2><p>Ignore the date in the letter, we made it up. These are the tasks you said you do, in the order AI could change them, based on the 2023 speed ratings.</p><div id="plan"></div></section>
-<section><h2>Which AI should you actually use?</h2><p>These are the top five models on the closest test we could find for each part of your work. A test score is the share of that test a model passed. It is not a share of your job.</p><p class="small soft">Orange bars are close enough to first place to call a tie: within 1 point, or 20 rating points. For those, price matters more than rank.</p><div id="tests"></div><div id="none"></div></section>
+<section><h2>What to actually plan around</h2><p>Don't plan around the date in the letter, it's (mostly) made up. These are the tasks you said you do, in the order AI could change them, based on the 2023 speed ratings.</p><div id="plan"></div></section>
+<section><h2>Which AI is coming for which task?</h2><p>These are the top five models on the closest test we could find for each part of your work. A test score is the share of that test a model passed. It is not a share of your job.</p><p class="small soft">Orange bars are close enough to first place to call a tie: within 1 point, or 20 rating points. For those, price matters more than rank.</p><div id="tests"></div><div id="none"></div></section>
 <section><h2>Other work close to your job</h2><p id="nearText"></p><label class="f">Type of work<select id="pick"></select></label><div id="one"></div></section>
 <section><h2>How we made up your date</h2><p>Most of these start from real data. The ones that don't are marked "Invented by us". We still invented how many years each one adds, so please don't plan around the total.</p><table id="made"><tbody></tbody></table></section>
 <section><h2>Sources and limits</h2>
@@ -120,11 +120,17 @@ label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(
 <p>Claude, made by Anthropic, helped build this site. Anthropic's models appear in these rankings, so check the links and judge for yourself.</p></section>
 <p><button id="again2">Start again</button></p>
 </main>
+<style>
+#gotcha{position:fixed;inset:0;z-index:8;background:var(--hot);color:#111214;overflow:auto;display:grid;align-content:center;justify-items:start;padding:32px max(8vw,24px);animation:up .45s ease-out}@keyframes up{from{transform:translateY(100%)}}
+#gotcha h2{font-size:clamp(52px,16vw,120px);line-height:1;letter-spacing:-.04em;margin:0 0 18px}#gotcha p{font-size:clamp(20px,5.4vw,28px);line-height:1.35;max-width:26ch;margin:0 0 14px}
+#gotcha #cooked{font-weight:700;font-size:clamp(29px,8vw,44px);line-height:1.12;letter-spacing:-.02em;max-width:18ch;margin-top:10px}#gotcha button{border:0;font-size:clamp(20px,5.4vw,26px);font-weight:700;min-height:72px;padding:14px 28px;margin-top:14px;background:#111214;color:#fff;border-radius:14px;width:100%;max-width:460px}#gotcha #gotchaBack{background:none;color:#111214;font-size:17px;font-weight:500;text-decoration:underline;min-height:48px;margin-top:4px}#gotcha :focus-visible{outline-color:#fff}
+</style>
+<div id="gotcha" hidden role="dialog" aria-modal="true" aria-labelledby="gotchaTitle"><h2 id="gotchaTitle">Gotcha!</h2><p>The letter is a joke, and the date is (mostly) made up.</p><p id="cooked"></p><p id="gotchaTease"></p><button id="gotchaGo">How cooked am I?</button><button id="gotchaBack">Back to the letter</button></div>
 <div id="save" hidden role="dialog" aria-modal="true" aria-label="Save the letter"><button id="closeSave">Close</button><p id="saveHow"></p><img id="saveImg" alt="Your letter"></div>
 <footer class="small soft">Your answers stay in your browser. Nothing is sent or stored on a server.</footer>
-<script src="models.js"></script>
-<script src="words.js"></script>
-<script src="letter.js"></script>
-<script src="app.js"></script>
+<script src="models.js?v=8"></script>
+<script src="words.js?v=8"></script>
+<script src="letter.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

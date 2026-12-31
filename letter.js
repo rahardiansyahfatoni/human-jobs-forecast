@@ -105,7 +105,7 @@ async function drawLetter(canvas, c) {
       if (b.k === "stamp" && draw) { g.save(); g.translate(R - 180, stamp); g.rotate(-.17); g.globalAlpha = .74; g.strokeStyle = g.fillStyle = "#b3202a"; g.lineWidth = 7; g.font = `bold 50px ${F}`; g.textAlign = "center"; const w = Math.min(380, g.measureText(b.s).width + 48); g.strokeRect(-w / 2, -50, w, 78); g.fillText(b.s, 0, 7, w - 30); g.restore(); }
     }
     y += 26; if (draw) { g.fillStyle = "#1b1c2088"; g.fillRect(M, y - 26, R - M, 1); } y += 10;
-    words("**This letter is a joke. It is not a real notice, and the date is made up.**", 34, M, R - M); words("AI test scores as of " + LINEUP + ".", 27, M, R - M); return y + 50;
+    words("**This letter is a joke. It is not a real notice, and the date is (mostly) made up.**", 34, M, R - M); words("AI test scores as of " + LINEUP + ".", 27, M, R - M); return y + 50;
   };
   const probe = document.createElement("canvas").getContext("2d"), h = Math.round(paint(probe, false));
   canvas.width = W; canvas.height = h; const g = canvas.getContext("2d");
