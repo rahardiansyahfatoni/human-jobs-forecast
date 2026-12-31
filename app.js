@@ -112,11 +112,16 @@ $("form").addEventListener("submit", e => {
 });
 
 // ---- letter
+// Say it was a joke once the reader reaches the end of the letter, or after 12 seconds, so nobody leaves believing it.
+let told = 0;
+const joke = () => { clearTimeout(told); $("joke").hidden = false; };
+const tell = () => { clearTimeout(told); $("joke").hidden = true; told = setTimeout(joke, 12000); };
+addEventListener("scroll", () => { if (S.view === "result" && !$("toReal").hidden && $("letter").getBoundingClientRect().bottom < innerHeight + 60) joke(); }, { passive: true });
 async function show() {
   res = result(); if (printed === res.ref) return; printed = res.ref; const c = $("letter"), quick = matchMedia("(prefers-reduced-motion:reduce)").matches;
   $("after").hidden = $("toReal").hidden = true; { const j = job(), n = j[3] + j[4], k = new Set(tasks().filter((t, i) => t[2] !== "none" && S.freq[i] > 0).map(t => t[2])).size; $("tease").textContent = `AI could speed up ${n} of the ${j[2]} tasks in your job.` + (k ? ` See the best AI for ${k === 1 ? "one part" : k + " parts"} of it.` : " See which ones."); } $("wait").hidden = false; c.style.visibility = "hidden"; c.classList.remove("print"); $("copied").textContent = "";
   $("letterText").textContent = await drawLetter(c, res); c.style.visibility = ""; void c.offsetWidth; c.classList.add("print");
-  setTimeout(() => { $("wait").hidden = true; $("after").hidden = $("toReal").hidden = false; }, quick ? 50 : 4300);
+  setTimeout(() => { $("wait").hidden = true; $("after").hidden = $("toReal").hidden = false; tell(); }, quick ? 50 : 4300);
 }
 const say = () => isCEO() ? `I'm a ${S.title}. AI will replace me: never.` : `AI will replace me (${S.title}) on ${long(res.date)} at ${clock(res.date)}. That's ${res.pays} ${res.pays === 1 ? "payday" : "paydays"} away.`;
 $("copy").onclick = async () => { const t = `${say()} When will it replace you? ${location.href.split("#")[0]}`; try { await navigator.clipboard.writeText(t); $("copied").textContent = "Copied. Paste it in the comments."; } catch { $("copied").textContent = t; } };
