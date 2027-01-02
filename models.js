@@ -82,3 +82,12 @@ const STARTUP = 52, ESTABLISHED = 41;
 // Seniority. Workers aged 22 to 25 in AI-exposed jobs: employment 19% below where it would otherwise be (Stanford, August 2026).
 // Companies that adopted AI: senior employment 6.7% higher than at similar companies that didn't (study of 41 countries).
 const JUNIOR_GAP = 19, SENIOR_GAIN = 6.7;
+
+// Starting point of the estimate. 1,580 AI researchers put a 50% chance on AI being able to do every human task by this year.
+// Survey from December 2024, published September 2026: https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf
+const EXPERTS = 2042;
+
+// Share of US employees who use AI at least a few times a week, at organisations that have adopted it, in percent.
+// First: they strongly agree their manager supports it. Second: they don't. Gallup, 2026, read at
+// https://founderreports.com/ai-mandate-statistics/
+const BOSS_YES = 78, BOSS_NO = 44;
